@@ -1,13 +1,22 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { reel } from '../data/videomaker'
 
 // "O que fica do seu evento": grade com o reel de verdade tocando, as fotos
 // de cobertura com o que entra em cada entrega e três motivos de por que
-// registrar importa. Fica em /eventos, entre o topo e o "Por que registrar".
+// registrar importa. Fica em /eventos e /video-maker, entre a faixa e o
+// "Por que registrar".
 
+const route = useRoute()
 const video = ref(null)
 let observador
+
+// Em /video-maker o "Ver com som" aponta para a própria página e o router
+// ignora o clique; então sobe até o celular do topo, onde um toque liga o som.
+function aoVerComSom() {
+  if (route.name === 'video-maker') document.getElementById('video-hero')?.scrollIntoView({ behavior: 'smooth' })
+}
 
 // O reel toca sem som só enquanto está na tela; com movimento reduzido fica
 // na capa.
@@ -57,7 +66,7 @@ const motivos = [
           <video ref="video" :src="reel.video" :poster="reel.capa" muted loop playsinline preload="metadata" aria-label="Trecho de um filme de evento feito pela AE Marketing"></video>
           <div class="ev-sombra" aria-hidden="true"></div>
           <span class="m ev-chip"><span class="live" aria-hidden="true"></span>Filme editado</span>
-          <RouterLink class="ev-som" to="/video-maker">
+          <RouterLink class="ev-som" to="/video-maker" @click="aoVerComSom">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14" /></svg>
             Ver com som
           </RouterLink>

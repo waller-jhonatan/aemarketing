@@ -1,6 +1,7 @@
 <script setup>
 import VideoHero from '../components/VideoHero.vue'
 import MarqueeStrip from '../components/MarqueeStrip.vue'
+import EntregasEvento from '../components/EntregasEvento.vue'
 import ManifestoSection from '../components/ManifestoSection.vue'
 import StoriesEtapas from '../components/StoriesEtapas.vue'
 import ContatoSection from '../components/ContatoSection.vue'
@@ -11,6 +12,7 @@ import { faixa } from '../data/videomaker'
 <template>
   <VideoHero />
   <MarqueeStrip :itens="faixa" />
+  <EntregasEvento />
   <ManifestoSection />
   <StoriesEtapas />
   <ContatoSection
