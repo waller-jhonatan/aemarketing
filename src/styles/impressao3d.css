@@ -1,0 +1,184 @@
+/* Impressão 3D (/impressao-3d) e a chamada da home (Link3D) */
+
+/* Topo */
+.ae .p3h{position:relative;overflow:hidden;padding:88px 24px 96px}
+.ae .p3h-grade{position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.ae .p3h-texto{flex:1 1 540px;min-width:0}
+.ae .p3h-cena{flex:1 1 400px;min-width:0;position:relative;display:flex;justify-content:center}
+.ae .p3h-barras{position:absolute;right:-24px;top:-30px;display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:0}
+
+/* Impressora: a peça sobe de baixo para cima e o bico acompanha a linha de impressão. */
+.ae .p3-maq{--t:11s;position:relative;z-index:1;width:min(440px,100%);padding:18px;border-radius:28px;background:linear-gradient(180deg,#1E1928,#120E1A);border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 110px -40px rgba(122,18,224,.8)}
+.ae .p3-maq-topo,.ae .p3-maq-pe{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11px;color:#A9A3B5}
+.ae .p3-maq-topo{padding:2px 6px 16px}
+.ae .p3-maq-pe{padding:16px 6px 2px}
+.ae .p3-status{display:inline-flex;align-items:center;gap:8px;color:#FFFFFF}
+.ae .p3-status i{width:8px;height:8px;border-radius:50%;background:#FF4D6D}
+.ae .p3-camara{position:relative;height:340px;border-radius:18px;overflow:hidden;background:#0D0B12;border:1px solid rgba(255,255,255,.08)}
+.ae .p3-camara::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(181,123,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(181,123,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(circle at 50% 60%,#000 20%,transparent 78%);mask-image:radial-gradient(circle at 50% 60%,#000 20%,transparent 78%)}
+.ae .p3-mesa{position:absolute;left:9%;right:9%;bottom:36px;height:8px;border-radius:4px;background:linear-gradient(90deg,#2C2638,#5A4A7A,#2C2638)}
+.ae .p3-mesa::after{content:'';position:absolute;left:8%;right:8%;top:100%;height:26px;background:radial-gradient(ellipse at 50% 0,rgba(155,59,255,.45),transparent 70%)}
+.ae .p3-obra{position:absolute;left:0;right:0;bottom:44px;height:225px}
+/* As duas peças se revezam: cada uma ocupa metade de um ciclo duplo, e a placa começa meio ciclo depois. */
+.ae .p3-peca{position:absolute;left:50%;bottom:0;height:100%;translate:-50% 0;display:block;animation:p3Peca calc(var(--t) * 2) linear infinite}
+.ae .p3-peca.is-placa{animation-delay:calc(var(--t) * -1)}
+@media (prefers-reduced-motion:reduce){.ae .p3-peca.is-placa{display:none}}
+.ae .p3-trilho{position:absolute;inset:0;animation:p3Trilho var(--t) linear infinite}
+.ae .p3-eixo{position:absolute;left:5%;right:5%;top:-30px;height:6px;border-radius:3px;background:#3A3346}
+.ae .p3-carro{position:absolute;top:-8px;left:50%;width:36px;height:24px;margin-left:-18px;border-radius:7px;background:linear-gradient(135deg,#6A0DC9,#A63BFF);box-shadow:0 6px 16px -4px rgba(155,59,255,.8);animation:p3Carro 1.4s ease-in-out infinite alternate}
+.ae .p3-bico{position:absolute;left:50%;top:100%;translate:-50% 0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:14px solid #C9A4FF}
+.ae .p3-bico::after{content:'';position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 14px 5px rgba(201,164,255,.85)}
+.ae .p3-prog{flex:1 1 auto;max-width:180px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.ae .p3-prog i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6A0DC9,#B57BFF);transform-origin:0 50%;animation:p3Prog var(--t) linear infinite}
+@keyframes p3Peca{0%{clip-path:inset(100% 0 0 0);opacity:1}35%,46.5%{clip-path:inset(0 0 0 0);opacity:1}50%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes p3Trilho{0%{transform:translateY(100%)}70%{transform:translateY(0)}78%,93%{transform:translateY(-22%)}100%{transform:translateY(100%)}}
+@keyframes p3Carro{from{left:14%}to{left:86%}}
+@keyframes p3Prog{0%{transform:scaleX(0)}70%,93%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@media (max-width:520px){.ae .p3h{padding:64px 20px 80px}.ae .p3-camara{height:300px}.ae .p3-obra{height:180px}.ae .p3h-barras{right:-40px}}
+
+/* O que a gente imprime */
+.ae .p3c{position:relative;overflow:hidden;background:#F6F4F9;color:#16131D;padding:120px 24px}
+.ae .p3c-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px;margin-bottom:48px}
+.ae .p3c-sub{margin:20px 0 0;max-width:600px;font-size:18px;line-height:1.6;color:#5E5869}
+.ae .p3-filtro{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#FFFFFF;border:1px solid #E1DAEC}
+.ae .p3-filtro button{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:#5E5869;cursor:pointer;transition:background-color .25s,color .25s}
+.ae .p3-filtro button:hover{color:#16131D}
+.ae .p3-filtro button.is-ativo{background:linear-gradient(100deg,#6A0DC9,#9B3BFF);color:#FFFFFF}
+.ae .p3-filtro button:focus-visible,.ae .p3m-formas button:focus-visible,.ae .p3m-cores button:focus-visible{outline:2px solid #9B3BFF;outline-offset:2px}
+.ae .p3-itens{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.ae .p3-item{position:relative;border-radius:24px;padding:32px 28px 26px;background:#FFFFFF;border:1px solid #E7E2EF;display:flex;flex-direction:column;gap:12px;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease,opacity .35s ease,filter .35s ease}
+.ae .p3-item h3{margin:0;font-size:21px;line-height:1.2;font-weight:700}
+.ae .p3-item p{margin:0;font-size:15px;line-height:1.55;color:#5E5869}
+.ae .p3-item.is-fora{opacity:.3;filter:grayscale(.8)}
+/* O ícone fica sobre uma pilha de camadas, que cresce quando o cartão ganha o mouse. */
+.ae .p3-icone{width:56px;height:56px;margin-bottom:18px;border-radius:16px;background:#F0E6FF;color:#6B12C9;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #E2D0FB,0 8px 0 #EDE3FB;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .25s,color .25s}
+.ae .p3-item:hover .p3-icone{transform:translateY(-6px);background:linear-gradient(135deg,#6A0DC9,#A63BFF);color:#FFFFFF;box-shadow:0 5px 0 #B57BFF,0 10px 0 #D9C2FF,0 15px 0 #EDE3FB}
+.ae .p3-para{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.ae .p3-para span{padding:6px 10px;border-radius:999px;background:#F6F4F9;border:1px solid #EEE9F4;color:#6B12C9;font-size:10px}
+/* Cartões de destaque: largos e escuros, com uma miniatura da peça ao lado do texto. */
+.ae .p3-itens{grid-auto-flow:dense}
+.ae .p3-item.is-destaque{overflow:hidden;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px;background:#16131D;border-color:#16131D;color:#F4F1FA}
+.ae .p3-item.is-destaque::before{content:'';position:absolute;right:-110px;top:-150px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(140,40,240,.5) 0%,rgba(22,19,29,0) 65%);pointer-events:none}
+.ae .p3-item.is-destaque>*{position:relative}
+.ae .p3-dq-texto{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ae .p3-dq-chip{align-self:flex-start;margin-bottom:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#FFFFFF;font-size:10px}
+.ae .p3-item.is-destaque h3{font-size:clamp(22px,2.2vw,26px)}
+.ae .p3-item.is-destaque p{color:#B9B2C7}
+.ae .p3-item.is-destaque .p3-para{flex:1 1 100%}
+.ae .p3-item.is-destaque .p3-para span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#C9A4FF}
+.ae .p3-mock{flex:0 0 auto;margin:6px auto 10px}
+.ae .p3-mock.is-display{width:124px;padding:13px 12px 12px;border-radius:14px;background:#FFFFFF;color:#16131D;display:flex;flex-direction:column;align-items:center;gap:8px;rotate:-5deg;box-shadow:0 5px 0 #B57BFF,0 10px 0 #6A0DC9,0 30px 40px -16px rgba(122,18,224,.85);transition:rotate .4s cubic-bezier(.2,.7,.2,1),translate .4s cubic-bezier(.2,.7,.2,1)}
+.ae .p3-mock.is-display .m{font-size:8px;letter-spacing:.12em;color:#6B12C9;white-space:nowrap}
+.ae .p3-mock.is-display svg{width:74px;height:74px;display:block}
+.ae .p3-mock.is-display b{font-family:Sora,Inter,sans-serif;font-size:12px;font-weight:700}
+.ae .p3-mock.is-plaquinha{width:150px;height:128px}
+.ae .p3-mock.is-plaquinha i{position:absolute;left:50%;top:44px;width:7px;height:84px;margin-left:-3px;border-radius:4px;background:linear-gradient(90deg,#B9B1C9,#F4F1FA);rotate:7deg}
+.ae .p3-mock.is-plaquinha b{position:absolute;left:50%;top:6px;translate:-50% 0;padding:15px 16px;border-radius:18px;background:linear-gradient(100deg,#6A0DC9,#A63BFF);color:#FFFFFF;font-family:Sora,Inter,sans-serif;font-size:15px;font-weight:800;white-space:nowrap;rotate:-7deg;box-shadow:0 4px 0 #4B0E95,0 8px 0 #2E0760,0 26px 36px -14px rgba(122,18,224,.85);transition:rotate .4s cubic-bezier(.2,.7,.2,1),translate .4s cubic-bezier(.2,.7,.2,1)}
+.ae .p3-item:hover .p3-mock.is-display{rotate:0deg;translate:0 -4px}
+.ae .p3-item:hover .p3-mock.is-plaquinha b{rotate:4deg;translate:-50% -4px}
+@media (min-width:620px){.ae .p3-item.is-destaque{grid-column:span 2}}
+.ae .p3-item.is-chamada{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:32px 36px;border:0;color:#FFFFFF;background:linear-gradient(110deg,#3E0780,#7A12E0 55%,#A63BFF);box-shadow:0 30px 60px -36px rgba(122,18,224,.75)}
+.ae .p3-item.is-chamada h3{font-size:clamp(22px,2.4vw,28px)}
+.ae .p3-item.is-chamada p{margin-top:8px;max-width:520px;font-size:16px;color:rgba(255,255,255,.85)}
+.ae .p3-item.is-chamada .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#FFFFFF;color:#4B0E95;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.ae .p3-item.is-chamada .btn:hover{color:#4B0E95;box-shadow:0 14px 30px -12px rgba(13,11,18,.6)}
+@media (max-width:720px){.ae .p3c{padding:96px 20px}.ae .p3-filtro{width:100%}.ae .p3-filtro button{flex:1 1 0;padding:0 8px}}
+@media (max-width:380px){.ae .p3-filtro button{font-size:13px;padding:0 4px}}
+
+/* Veja a sua marca virar peça */
+.ae .p3m{position:relative;overflow:hidden;background:#0D0B12;padding:120px 24px}
+.ae .p3m-grade{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'intro palco' 'controles palco';gap:36px 56px}
+.ae .p3m-intro{grid-area:intro;align-self:end}
+.ae .p3m-controles{grid-area:controles;align-self:start}
+.ae .p3-palco{grid-area:palco;align-self:center}
+.ae .p3m-campos{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:500px}
+.ae .p3m-campo{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ae .p3m-campo>.m{font-size:11px;color:#B57BFF}
+.ae .p3m-campo input{font:inherit;font-size:18px;font-weight:600;width:100%;min-height:56px;padding:0 20px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#FFFFFF;transition:border-color .2s,background-color .2s}
+.ae .p3m-campo input::placeholder{color:#7E7790;font-weight:500}
+.ae .p3m-campo input:focus{outline:none;border-color:#9B3BFF;background:rgba(155,59,255,.1)}
+.ae .p3m-formas{display:inline-flex;align-self:flex-start;gap:4px;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.ae .p3m-formas button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:#CFC8DC;cursor:pointer;transition:background-color .25s,color .25s}
+.ae .p3m-formas button.is-ativo{background:linear-gradient(100deg,#6A0DC9,#9B3BFF);color:#FFFFFF}
+.ae .p3m-cores{display:flex;flex-wrap:wrap;gap:10px;padding:5px 0}
+.ae .p3m-cores button{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid #0D0B12;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ae .p3m-cores button:hover{transform:scale(1.08)}
+.ae .p3m-cores button.is-ativo{box-shadow:0 0 0 2px #FFFFFF}
+.ae .p3m-nota{margin:18px 0 0;font-size:13px;line-height:1.5;color:#8F889C}
+
+/* Mesa de impressão em perspectiva, com a peça empilhada em camadas */
+.ae .p3-palco{position:relative;overflow:hidden;height:460px;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(circle at 50% 42%,rgba(140,40,240,.34) 0%,rgba(22,19,29,.6) 60%,#120E1A 100%);perspective:1100px;display:grid;place-items:center}
+.ae .p3-palco-chip,.ae .p3-palco-dica{position:absolute;z-index:3;font-size:11px}
+.ae .p3-palco-chip{left:18px;top:18px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(13,11,18,.78);color:#FFFFFF}
+.ae .p3-palco-chip i{width:8px;height:8px;border-radius:50%;background:#FF4D6D}
+.ae .p3-palco-dica{right:18px;bottom:18px;color:#8F889C;display:none}
+@media (hover:hover) and (pointer:fine){.ae .p3-palco-dica{display:block}}
+.ae .p3-cama{transform-style:preserve-3d;scale:1.2;transform:rotateX(calc(54deg + var(--gx,0deg))) rotateZ(calc(-20deg + var(--gz,0deg)));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ae .p3-balanco{position:relative;transform-style:preserve-3d;display:grid;place-items:center;animation:p3Balanco 9s ease-in-out infinite alternate}
+@keyframes p3Balanco{from{transform:rotateZ(-5deg)}to{transform:rotateZ(5deg)}}
+.ae .p3-cama-grade{position:absolute;left:50%;top:50%;width:620px;height:460px;margin:-230px 0 0 -310px;border-radius:32px;border:1px solid rgba(181,123,255,.3);background-color:rgba(13,11,18,.55);background-image:linear-gradient(rgba(181,123,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(181,123,255,.16) 1px,transparent 1px);background-size:36px 36px;background-position:center}
+.ae .p3-obj{--h:2.6px;position:relative;transform-style:preserve-3d;display:inline-flex;border-radius:30px}
+.ae .p3-obj.is-placa{border-radius:12px}
+.ae .p3-cam{position:absolute;inset:0;border-radius:inherit;background:var(--lado);transform:translateZ(calc(var(--i) * var(--h)));transition:background-color .35s}
+.ae .p3-cam:nth-of-type(even){filter:brightness(1.16)}
+.ae .p3-cam:first-of-type{box-shadow:0 0 46px 14px rgba(0,0,0,.6)}
+.ae .p3-face{position:relative;transform-style:preserve-3d;transform:translateZ(calc(var(--camadas) * var(--h)));display:flex;align-items:center;gap:20px;padding:24px 34px 24px 24px;border-radius:inherit;background:var(--topo);box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);transition:background-color .35s}
+.ae .p3-obj.is-placa .p3-face{padding:34px 44px}
+.ae .p3-obj.is-placa .p3-face::after{content:'';position:absolute;inset:9px;border-radius:5px;border:2px solid var(--txt);opacity:.45}
+.ae .p3-furo{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#0D0B12;box-shadow:inset 0 4px 6px rgba(0,0,0,.7),0 0 0 3px var(--lado)}
+.ae .p3-txt{position:relative;transform-style:preserve-3d;font-family:Sora,Inter,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;transition:font-size .25s}
+.ae .p3-txt b{display:block;font-weight:inherit;color:var(--txt-lado);transition:color .35s}
+.ae .p3-txt b+b{position:absolute;inset:0;transform:translateZ(calc(var(--k) * 2px))}
+.ae .p3-txt b:last-child{color:var(--txt)}
+/* Placa QR Code: a base fica deitada na mesa (camadas na cor escolhida) e a placa branca fica em pé, encaixada nela e levemente inclinada para trás. */
+.ae .p3-obj.is-qrcode{--h:1.7px;border-radius:14px;translate:0 160px;scale:.84 .84 .84}
+.ae .p3-obj.is-qrcode .p3-face{width:150px;height:78px;padding:0}
+.ae .p3-obj.is-qrcode .p3-face::after{content:'';position:absolute;left:12%;right:12%;top:50%;height:10px;margin-top:-5px;border-radius:3px;background:rgba(13,11,18,.4)}
+.ae .p3-totem{--h:2px;position:absolute;left:50%;bottom:50%;width:172px;height:244px;margin-left:-86px;border-radius:16px;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(18px) rotateX(-76deg)}
+.ae .p3-totem .p3-cam{background:#B9B1C9;filter:none}
+.ae .p3-totem .p3-cam:first-of-type{box-shadow:none}
+.ae .p3-totem-face{position:absolute;inset:0;border-radius:inherit;transform:translateZ(calc(var(--camadas) * var(--h)));background:#FFFFFF;color:#16131D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:16px 14px;text-align:center}
+.ae .p3-totem-face::after{content:'';position:absolute;inset:6px;border-radius:11px;border:3px solid #16131D;pointer-events:none}
+.ae .p3-totem-logo{width:36px;height:36px;border-radius:10px;background:var(--acento);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;line-height:1;transition:background-color .35s}
+.ae .p3-totem-face strong{max-width:100%;font-weight:800;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.ae .p3-totem-face em{font-style:normal;font-size:13px;font-weight:700;line-height:1;color:var(--acento);transition:color .35s}
+.ae .p3-totem-face svg{width:86px;height:86px;display:block;margin-top:2px}
+.ae .p3-totem-arroba{max-width:100%;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ae .p3-argola{position:absolute;left:-40px;top:50%;width:66px;height:66px;margin-top:-33px;border-radius:50%;border:5px solid #DAD6E4;box-shadow:0 0 0 1px rgba(13,11,18,.35),inset 0 0 0 1px rgba(13,11,18,.35);transform:translateZ(calc(var(--camadas) * var(--h) + 5px))}
+@media (max-width:980px){.ae .p3m{padding:96px 20px}.ae .p3m-grade{grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'palco' 'controles';gap:32px}.ae .p3-cama{scale:1}}
+@media (max-width:620px){.ae .p3-palco{height:360px}.ae .p3-cama{scale:.68}.ae .p3-obj.is-qrcode{scale:1.08 1.08 1.08}}
+@media (max-width:380px){.ae .p3-cama{scale:.58}.ae .p3m-formas button{padding:0 12px}}
+
+/* Como funciona */
+.ae .p3e{background:#F6F4F9;color:#16131D;padding:120px 24px}
+.ae .p3e-lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.ae .p3e-etapa{border-radius:24px;padding:28px 28px 30px;background:#FFFFFF;border:1px solid #E7E2EF;transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.ae .p3e-etapa:hover{border-color:#B57BFF;transform:translateY(-4px);box-shadow:0 24px 48px -26px rgba(122,18,224,.28)}
+.ae .p3e-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.ae .p3e-topo>.d{font-size:clamp(34px,3vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ae .p3e-pilha{display:flex;flex-direction:column-reverse;gap:4px;width:72px}
+.ae .p3e-pilha i{height:8px;border-radius:3px;background:#EDE7F5}
+.ae .p3e-pilha i.is-cheia{background:linear-gradient(90deg,#6A0DC9,#A63BFF)}
+.ae .p3e-etapa h3{margin:0;font-size:21px;font-weight:700}
+.ae .p3e-etapa p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#5E5869}
+.rv-on .ae .p3e-etapa:not(.is-in) .p3e-pilha i.is-cheia{opacity:0}
+.rv-on .ae .p3e-etapa.is-in .p3e-pilha i.is-cheia{animation:aeBar .6s cubic-bezier(.2,.7,.2,1) calc(.45s + var(--c) * .14s) both}
+@media (max-width:720px){.ae .p3e{padding:96px 20px}}
+
+/* Chamada na home */
+.ae .p3l{background:#F6F4F9;margin-top:-40px;padding:0 24px 96px}
+.ae .p3l-cartao{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:28px 36px;border-radius:24px;background:#16131D;border:1px solid #16131D;color:#F4F1FA;text-decoration:none}
+.ae .p3l-cartao::before{content:'';position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(140,40,240,.5) 0%,rgba(22,19,29,0) 65%);pointer-events:none}
+.ae .p3l-cartao:hover{color:#F4F1FA}
+.ae .p3l-cartao>*{position:relative}
+.ae .p3l-pilha{flex:0 0 auto;display:flex;flex-direction:column-reverse;gap:5px;width:64px}
+.ae .p3l-pilha i{height:9px;border-radius:3px;background:linear-gradient(90deg,#6A0DC9,#A63BFF);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ae .p3l-pilha i:nth-child(2){transform:scaleX(.82)}
+.ae .p3l-pilha i:nth-child(3){transform:scaleX(.6)}
+.ae .p3l-pilha i:nth-child(4){transform:scaleX(.36)}
+.ae .p3l-cartao:hover .p3l-pilha i{transform:scaleX(1)}
+.ae .p3l-texto{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;line-height:1.5;color:#B9B2C7}
+.ae .p3l-texto strong{font-size:clamp(22px,2.2vw,26px);line-height:1.2;font-weight:700;color:#FFFFFF}
+.ae .p3l-chip{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#FFFFFF;font-size:11px}
+.ae .p3l-ir{display:inline-flex;align-items:center;gap:8px;color:#C9A4FF;font-weight:600;font-size:15px;white-space:nowrap}
+@media (max-width:520px){.ae .p3l{padding:0 20px 80px}.ae .p3l-cartao{padding:26px 24px}.ae .p3l-pilha{display:none}}

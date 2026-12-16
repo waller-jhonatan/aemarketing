@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import EmpresasView from '../views/EmpresasView.vue'
 import EventosView from '../views/EventosView.vue'
 import VideoMakerView from '../views/VideoMakerView.vue'
+import Impressao3DView from '../views/Impressao3DView.vue'
 
 const HEADER_OFFSET = 80
 
@@ -32,6 +33,12 @@ const router = createRouter({
       name: 'video-maker',
       component: VideoMakerView,
       meta: { title: 'Videomaker para eventos — AE Marketing' },
+    },
+    {
+      path: '/impressao-3d',
+      name: 'impressao-3d',
+      component: Impressao3DView,
+      meta: { title: 'Impressão 3D personalizada — CriativAE 3D · AE Marketing' },
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

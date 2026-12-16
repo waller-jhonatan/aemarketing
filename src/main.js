@@ -4,6 +4,7 @@ import router from './router'
 import './styles/fonts.css'
 import './styles/main.css'
 import './styles/reels.css'
+import './styles/impressao3d.css'
 
 const app = createApp(App).use(router)
 

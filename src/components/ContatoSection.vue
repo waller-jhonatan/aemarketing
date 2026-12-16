@@ -7,6 +7,9 @@ defineProps({
     type: String,
     default: 'Conte pra gente sobre o seu negócio ou evento. A conversa é rápida e sem compromisso.',
   },
+  // A página de impressão 3D aponta para o Instagram da CriativAE 3D.
+  instagram: { type: String, default: contato.instagram },
+  instagramLabel: { type: String, default: contato.instagramLabel },
 })
 </script>
 
@@ -23,7 +26,7 @@ defineProps({
 </div>
 <div class="rv" style="margin-top: 72px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: left">
 <div><p class="m" style="margin: 0 0 8px; font-size: 11px; color: #B57BFF">WhatsApp</p><a :href="contato.whatsapp" style="font-family: Sora, sans-serif; font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">{{ contato.whatsappLabel }}</a></div>
-<div><p class="m" style="margin: 0 0 8px; font-size: 11px; color: #B57BFF">Instagram</p><a :href="contato.instagram" style="font-family: Sora, sans-serif; font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">{{ contato.instagramLabel }}</a></div>
+<div><p class="m" style="margin: 0 0 8px; font-size: 11px; color: #B57BFF">Instagram</p><a :href="instagram" style="font-family: Sora, sans-serif; font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">{{ instagramLabel }}</a></div>
 </div>
 </div>
 </section>
