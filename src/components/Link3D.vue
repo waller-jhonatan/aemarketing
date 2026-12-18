@@ -1,14 +1,14 @@
 <script setup>
 import { marca3d } from '../data/impressao3d'
 
-// Chamada da home para a página de impressão 3D.
+// Chamada da home para a página de impressão 3D, com o camaleão da Criativa 3D.
 </script>
 
 <template>
   <section id="para-3d" class="p3l">
     <div style="max-width: 1240px; margin: 0 auto">
       <RouterLink class="rv evlink p3l-cartao" to="/impressao-3d">
-        <span class="p3l-pilha" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <img class="p3l-mascote" src="/img/criativa3d-mascote.webp" alt="" width="411" height="277" loading="lazy" />
         <span class="p3l-texto">
           <span class="m p3l-chip">Novo · {{ marca3d.nome }}</span>
           <strong class="d">A sua marca também em 3D.</strong>

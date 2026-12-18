@@ -4,9 +4,9 @@ import { marca3d } from '../data/impressao3d'
 import QrFalso from './QrFalso.vue'
 
 // Topo de /impressao-3d. À direita, uma impressora desenhada em CSS imprime,
-// camada por camada, duas peças que se revezam: o símbolo da AE (os mesmos
-// polígonos do favicon.svg) e uma placa de QR Code. Com movimento reduzido
-// só o símbolo aparece, já pronto.
+// camada por camada, duas peças que se revezam: a logo da Criativa 3D (com o
+// camaleão, mascote da marca) e uma placa de QR Code. Com movimento reduzido
+// só a logo aparece, já pronta.
 </script>
 
 <template>
@@ -47,7 +47,7 @@ import QrFalso from './QrFalso.vue'
         </ul>
       </div>
 
-      <div class="p3h-cena in t3" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, o símbolo da AE e uma placa de QR Code">
+      <div class="p3h-cena in t3" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, a logo da Criativa 3D e uma placa de QR Code">
         <div class="p3h-barras" aria-hidden="true">
           <div class="bar" style="width: 200px; height: 26px; border-radius: 6px; transform: skewX(-28deg); background: linear-gradient(90deg,#6A0DC9,#A63BFF); animation-delay: .3s"></div>
           <div class="bar" style="width: 130px; height: 26px; border-radius: 6px; transform: skewX(-28deg); background: linear-gradient(90deg,#6A0DC9,#A63BFF); animation-delay: .45s"></div>
@@ -62,29 +62,18 @@ import QrFalso from './QrFalso.vue'
 
           <div class="p3-camara">
             <div class="p3-obra">
-              <svg class="p3-peca" viewBox="215 218 825 608">
+              <!-- A logo da Criativa 3D, com as linhas das camadas recortadas pelo próprio desenho. -->
+              <div class="p3-peca is-logo">
+                <img src="/img/criativa3d-logo.webp" alt="" width="840" height="702" />
+                <i></i>
+              </div>
+              <!-- Placa de QR Code vista de frente: a placa branca encaixada na base roxa. -->
+              <svg class="p3-peca is-placa" viewBox="0 0 200 300">
                 <defs>
                   <linearGradient id="p3-roxo" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stop-color="#7A12E0" />
                     <stop offset="1" stop-color="#B57BFF" />
                   </linearGradient>
-                  <pattern id="p3-camadas" patternUnits="userSpaceOnUse" width="40" height="22">
-                    <rect y="17" width="40" height="5" fill="#0D0B12" opacity=".2" />
-                  </pattern>
-                  <clipPath id="p3-recorte">
-                    <polygon points="533,218 705,525 908,525 848,643 625,643 533,472 345,825 215,825" />
-                    <polygon points="608,240 1040,240 1040,353 664,353" />
-                    <polygon points="637,707 1040,707 1040,826 695,826" />
-                  </clipPath>
-                </defs>
-                <polygon points="533,218 705,525 908,525 848,643 625,643 533,472 345,825 215,825" fill="#F0E6FF" />
-                <polygon points="608,240 1040,240 1040,353 664,353" fill="url(#p3-roxo)" />
-                <polygon points="637,707 1040,707 1040,826 695,826" fill="url(#p3-roxo)" />
-                <rect x="215" y="218" width="825" height="608" fill="url(#p3-camadas)" clip-path="url(#p3-recorte)" />
-              </svg>
-              <!-- Placa de QR Code vista de frente: a placa branca encaixada na base roxa. -->
-              <svg class="p3-peca is-placa" viewBox="0 0 200 300">
-                <defs>
                   <pattern id="p3-camadas-placa" patternUnits="userSpaceOnUse" width="40" height="11">
                     <rect y="8.5" width="40" height="2.5" fill="#0D0B12" opacity=".13" />
                   </pattern>

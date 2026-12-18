@@ -67,7 +67,8 @@ const rotulo = { empresas: 'Empresas', eventos: 'Eventos' }
             </div>
           </template>
           <template v-else>
-          <span class="p3-icone" aria-hidden="true">
+          <img v-if="item.icone === 'mascote'" class="p3-icone-mascote" src="/img/criativa3d-mascote.webp" alt="" width="411" height="277" loading="lazy" />
+          <span v-else class="p3-icone" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <template v-if="item.icone === 'chaveiro'">
                 <circle cx="12" cy="5.5" r="3.5" /><path d="M12 9v2.5" /><rect x="6" y="11.5" width="12" height="10.5" rx="3" /><path d="M9.5 17h5" />
@@ -92,9 +93,6 @@ const rotulo = { empresas: 'Empresas', eventos: 'Eventos' }
               </template>
               <template v-else-if="item.icone === 'luz'">
                 <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6M10 22h4" />
-              </template>
-              <template v-else-if="item.icone === 'mascote'">
-                <path d="M9 10h.01M15 10h.01" /><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z" />
               </template>
               <template v-else-if="item.icone === 'cracha'">
                 <rect x="4" y="6" width="16" height="15" rx="2" /><path d="M10 6V3h4v3" /><circle cx="12" cy="12" r="2.2" /><path d="M8.5 17.5h7" />

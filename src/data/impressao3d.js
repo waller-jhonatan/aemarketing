@@ -1,7 +1,7 @@
-// Conteúdo da página /impressao-3d (CriativAE 3D, o segmento de impressão 3D da AE).
+// Conteúdo da página /impressao-3d (Criativa 3D, o segmento de impressão 3D da AE).
 
 export const marca3d = {
-  nome: 'CriativAE 3D',
+  nome: 'Criativa 3D',
   instagram: 'https://www.instagram.com/criativae3d',
   instagramLabel: '@criativae3d',
 }
@@ -25,7 +25,7 @@ export const itens3d = [
   { icone: 'luz', titulo: 'Logo com luz', texto: 'A sua marca iluminada por LED, para o balcão, a recepção ou a vitrine.', para: ['empresas'] },
   { icone: 'decoracao', titulo: 'Decoração', texto: 'Peças para vitrine, mesa, cenário e ambiente, na identidade da marca ou da festa.', para: ['empresas', 'eventos'] },
   { icone: 'brinde', titulo: 'Brindes personalizados', texto: 'Porta-cartão, porta-copos, abridor de garrafa e outros mimos para clientes, parceiros e equipe.', para: ['empresas'] },
-  { icone: 'mascote', titulo: 'Mascote da marca', texto: 'O personagem ou o símbolo da empresa em miniatura, para o balcão ou para presentear.', para: ['empresas'] },
+  { icone: 'mascote', titulo: 'Mascote da marca', texto: 'O personagem ou o símbolo da empresa em miniatura, para o balcão ou para presentear. O nosso é o camaleão.', para: ['empresas'] },
   { icone: 'bolo', titulo: 'Topos de bolo', texto: 'Silhuetas, iniciais, nomes, idades e temas impressos para a mesa principal.', para: ['eventos'] },
   { icone: 'mesa', titulo: 'Números de mesa e marcadores', texto: 'Números e nomes dos convidados no mesmo tema do topo de bolo e das lembrancinhas.', para: ['eventos'] },
   {

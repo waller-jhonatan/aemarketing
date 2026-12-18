@@ -9,7 +9,7 @@ Landing page da AE Marketing em Vue 3 + Vite + Vue Router.
 | `/`         | Hero, faixa de serviços, "Escolha seu caminho" (empresas × eventos), contato |
 | `/empresas` | Serviços para empresas, como ajudamos, como trabalhamos, planos, contato |
 | `/eventos`  | Videomaker / storymaker para eventos, contato com orçamento de evento   |
-| `/impressao-3d` | CriativAE 3D: impressão 3D de chaveiros, placas, decoração e brindes, com prévia interativa da peça |
+| `/impressao-3d` | Criativa 3D: impressão 3D de chaveiros, placas, decoração e brindes, com prévia interativa da peça |
 
 ## Desenvolvimento
 

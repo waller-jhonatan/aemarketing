@@ -7,7 +7,7 @@ defineProps({
     type: String,
     default: 'Conte pra gente sobre o seu negócio ou evento. A conversa é rápida e sem compromisso.',
   },
-  // A página de impressão 3D aponta para o Instagram da CriativAE 3D.
+  // A página de impressão 3D aponta para o Instagram da Criativa 3D.
   instagram: { type: String, default: contato.instagram },
   instagramLabel: { type: String, default: contato.instagramLabel },
 })
