@@ -38,7 +38,7 @@ const router = createRouter({
       path: '/impressao-3d',
       name: 'impressao-3d',
       component: Impressao3DView,
-      meta: { title: 'Impressão 3D personalizada — Criativa 3D · AE Marketing' },
+      meta: { title: 'Impressão 3D personalizada — AE Criativa 3D · AE Marketing' },
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

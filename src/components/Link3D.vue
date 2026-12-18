@@ -1,7 +1,7 @@
 <script setup>
 import { marca3d } from '../data/impressao3d'
 
-// Chamada da home para a página de impressão 3D, com o camaleão da Criativa 3D.
+// Chamada da home para a página de impressão 3D, com o camaleão da AE Criativa 3D.
 </script>
 
 <template>

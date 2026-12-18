@@ -1,9 +1,9 @@
-// Conteúdo da página /impressao-3d (Criativa 3D, o segmento de impressão 3D da AE).
+// Conteúdo da página /impressao-3d (AE Criativa 3D, o segmento de impressão 3D da AE).
 
 export const marca3d = {
-  nome: 'Criativa 3D',
-  instagram: 'https://www.instagram.com/criativae3d',
-  instagramLabel: '@criativae3d',
+  nome: 'AE Criativa 3D',
+  instagram: 'https://www.instagram.com/aecriativa3d',
+  instagramLabel: '@aecriativa3d',
 }
 
 // Faixa que passa abaixo do topo.

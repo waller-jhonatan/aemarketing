@@ -5,7 +5,7 @@ import { marca3d } from '../data/impressao3d'
 import QrFalso from './QrFalso.vue'
 
 // Topo de /impressao-3d. À direita, uma impressora desenhada em CSS imprime,
-// camada por camada, duas peças que se revezam: a logo da Criativa 3D (com o
+// camada por camada, duas peças que se revezam: a logo da AE Criativa 3D (com o
 // camaleão, mascote da marca) e uma placa de QR Code. Com movimento reduzido
 // só a logo aparece, já pronta.
 //
@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
           <span style="font-weight: 800">sai da</span> <span class="grad" style="font-weight: 800">tela.</span>
         </h1>
         <p class="in t3" style="margin: 28px 0 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: #B9B2C7">
-          A {{ marca3d.nome }} é a impressão 3D da AE: chaveiros, placas, decoração e brindes construídos camada por
+          A {{ marca3d.nome }} é a impressão 3D da AE Marketing: chaveiros, placas, decoração e brindes construídos camada por
           camada, sob medida para a sua empresa ou o seu evento.
         </p>
         <div class="in t4" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px">
@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
             ref="bicho"
             type="button"
             class="p3-bicho"
-            :aria-label="`Camaleão, mascote da Criativa 3D, na cor ${CORES[cor].nome}. Toque para mudar a cor.`"
+            :aria-label="`Camaleão, mascote da AE Criativa 3D, na cor ${CORES[cor].nome}. Toque para mudar a cor.`"
             @mouseenter="mudarCor"
             @click="mudarCor"
           >
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
             <path d="M14,70 C12,30 54,14 54,38 C54,56 30,56 33,41" />
           </svg>
 
-          <div class="p3-maq" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, a logo da Criativa 3D e uma placa de QR Code">
+          <div class="p3-maq" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, a logo da AE Criativa 3D e uma placa de QR Code">
           <div class="p3-maq-topo">
             <span class="m">sua-marca.stl</span>
             <span class="m p3-status"><i class="live"></i>Imprimindo</span>
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 
           <div class="p3-camara">
             <div class="p3-obra">
-              <!-- A logo da Criativa 3D, com as linhas das camadas recortadas pelo próprio desenho. -->
+              <!-- A logo da AE Criativa 3D, com as linhas das camadas recortadas pelo próprio desenho. -->
               <div class="p3-peca is-logo">
                 <img src="/img/criativa3d-logo.webp" alt="" width="840" height="702" />
                 <i></i>
