@@ -1,4 +1,5 @@
 <script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { whatsapp3d } from '../data/contato'
 import { marca3d } from '../data/impressao3d'
 import QrFalso from './QrFalso.vue'
@@ -7,6 +8,52 @@ import QrFalso from './QrFalso.vue'
 // camada por camada, duas peças que se revezam: a logo da Criativa 3D (com o
 // camaleão, mascote da marca) e uma placa de QR Code. Com movimento reduzido
 // só a logo aparece, já pronta.
+//
+// O camaleão espia por cima da impressora: o olho acompanha o mouse (no toque
+// ele olha em volta sozinho) e, como todo camaleão, muda de cor quando o mouse
+// passa por ele ou quando é tocado. Depois de um tempo quieto, volta ao roxo.
+const CORES = [
+  { nome: 'roxo', base: '#8B2CF5', claro: '#B57BFF', escuro: '#5B10B4' },
+  { nome: 'verde', base: '#2FBF71', claro: '#7BE3A6', escuro: '#1B8A4E' },
+  { nome: 'rosa', base: '#FF6FA5', claro: '#FFB3CE', escuro: '#C7366F' },
+  { nome: 'azul', base: '#3D8BFF', claro: '#8FBBFF', escuro: '#1B55B8' },
+  { nome: 'dourado', base: '#E3B341', claro: '#F3D685', escuro: '#A67A12' },
+]
+const ALCANCE = 15 // quanto a pupila anda dentro do olho, na escala do desenho
+const VOLTA_AO_ROXO = 7000
+
+const cor = ref(0)
+const olhar = ref(null)
+const olho = ref(null)
+const bicho = ref(null)
+let volta
+
+function seguir(e) {
+  if (e.pointerType !== 'mouse' || !olho.value) return
+  const r = olho.value.getBoundingClientRect()
+  const dx = e.clientX - (r.left + r.width / 2)
+  const dy = e.clientY - (r.top + r.height / 2)
+  const d = Math.hypot(dx, dy) || 1
+  const passo = Math.min(1, d / 140) * ALCANCE
+  olhar.value = { x: (dx / d) * passo, y: (dy / d) * passo }
+}
+
+function mudarCor() {
+  cor.value = (cor.value + 1) % CORES.length
+  clearTimeout(volta)
+  volta = setTimeout(() => (cor.value = 0), VOLTA_AO_ROXO)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  bicho.value?.animate(
+    [{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }],
+    { duration: 460, easing: 'cubic-bezier(.3,1.5,.5,1)' },
+  )
+}
+
+onMounted(() => window.addEventListener('pointermove', seguir, { passive: true }))
+onBeforeUnmount(() => {
+  window.removeEventListener('pointermove', seguir)
+  clearTimeout(volta)
+})
 </script>
 
 <template>
@@ -47,14 +94,48 @@ import QrFalso from './QrFalso.vue'
         </ul>
       </div>
 
-      <div class="p3h-cena in t3" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, a logo da Criativa 3D e uma placa de QR Code">
+      <div class="p3h-cena in t3">
         <div class="p3h-barras" aria-hidden="true">
           <div class="bar" style="width: 200px; height: 26px; border-radius: 6px; transform: skewX(-28deg); background: linear-gradient(90deg,#6A0DC9,#A63BFF); animation-delay: .3s"></div>
           <div class="bar" style="width: 130px; height: 26px; border-radius: 6px; transform: skewX(-28deg); background: linear-gradient(90deg,#6A0DC9,#A63BFF); animation-delay: .45s"></div>
           <div class="bar" style="width: 200px; height: 26px; border-radius: 6px; transform: skewX(-28deg); background: linear-gradient(90deg,#6A0DC9,#A63BFF); animation-delay: .6s"></div>
         </div>
 
-        <div class="p3-maq" aria-hidden="true">
+        <div
+          class="p3-maq-area"
+          :style="{ '--bicho': CORES[cor].base, '--bicho-claro': CORES[cor].claro, '--bicho-escuro': CORES[cor].escuro }"
+        >
+          <button
+            ref="bicho"
+            type="button"
+            class="p3-bicho"
+            :aria-label="`Camaleão, mascote da Criativa 3D, na cor ${CORES[cor].nome}. Toque para mudar a cor.`"
+            @mouseenter="mudarCor"
+            @click="mudarCor"
+          >
+            <svg viewBox="0 -8 200 268" aria-hidden="true">
+              <rect class="p3-bicho-corpo" x="96" y="130" width="92" height="140" rx="42" />
+              <path class="p3-bicho-pele" d="M185,0 C130,-5 40,30 5,120 L8,134 C40,160 90,185 160,195 Z" />
+              <polygon class="p3-bicho-crista" points="185,5 147,60 172,88" />
+              <path d="M11,138 L64,150" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              <g ref="olho" class="p3-bicho-olho">
+                <circle cx="100" cy="95" r="35" fill="#FFFFFF" />
+                <g
+                  class="p3-bicho-pupila"
+                  :class="{ 'is-seguindo': olhar }"
+                  :style="olhar ? { transform: `translate(${olhar.x}px, ${olhar.y}px)` } : null"
+                >
+                  <circle cx="100" cy="95" r="16" fill="#16131D" />
+                  <circle cx="106" cy="89" r="4.5" fill="#FFFFFF" />
+                </g>
+              </g>
+            </svg>
+          </button>
+          <svg class="p3-bicho-rabo" viewBox="0 0 64 70" aria-hidden="true">
+            <path d="M14,70 C12,30 54,14 54,38 C54,56 30,56 33,41" />
+          </svg>
+
+          <div class="p3-maq" role="img" aria-label="Ilustração de uma impressora 3D imprimindo, camada por camada, a logo da Criativa 3D e uma placa de QR Code">
           <div class="p3-maq-topo">
             <span class="m">sua-marca.stl</span>
             <span class="m p3-status"><i class="live"></i>Imprimindo</span>
@@ -104,6 +185,11 @@ import QrFalso from './QrFalso.vue'
             <span class="m">Camada por camada</span>
             <div class="p3-prog"><i></i></div>
           </div>
+          </div>
+
+          <!-- As patinhas ficam na frente da impressora, agarradas na borda de cima. -->
+          <span class="p3-bicho-pata" aria-hidden="true"><i></i><i></i></span>
+          <span class="p3-bicho-pata is-tras" aria-hidden="true"><i></i><i></i></span>
         </div>
       </div>
     </div>
